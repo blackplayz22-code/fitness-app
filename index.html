@@ -583,4 +583,64 @@
         </div>
       </div>
       <div class="macro-bar-track">
-        <div id="fats-bar" class="macro-bar-fill" style="width:0%;backg
+        <div id="fats-bar" class="macro-bar-fill" style="width:0%;background:#F87171;flex-shrink:0;"></div>
+          <span class="text-sm font-semibold">Fats</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="text-sm font-medium" style="color:var(--text-muted)"><span id="fats-val">0</span>g / 70g</span>
+          <button class="add-macro-btn" style="border-color:#F87171;color:#F87171;background:rgba(248,113,113,0.1)" onclick="addMacro('fats')">+</button>
+        </div>
+      </div>
+      <div class="macro-bar-track">
+        <div id="fats-bar" class="macro-bar-fill" style="width:0%;backglist.innerHTML = '';
+  log.slice(0, 12).forEach((entry, i) => {
+    const div = document.createElement('div');
+    div.className = 'log-entry';
+    div.innerHTML = `
+      <div class="flex items-center gap-3">
+        <div style="width:7px;height:7px;border-radius:50%;background:${i===0?'var(--neon)':'var(--text-muted)'};flex-shrink:0;"></div>
+        <span class="text-sm" style="color:var(--text-muted)">${entry.date}</span>
+      </div>
+      <span class="display-font text-xl" style="color:${i===0?'var(--neon)':'var(--text-primary)'}">${entry.weight} <span style="font-size:13px;font-family:'DM Sans',sans-serif;color:var(--text-muted)">lbs</span></span>
+    `;
+    list.appendChild(div);
+  });
+}
+
+function clearWeightLog() {
+  save('weight_log', []);
+  renderWeightLog();
+  updateDashStats();
+  showToast('Log cleared');
+}
+
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+//  DASHBOARD STATS
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+function updateDashStats() {
+  // Workouts this week = streak count
+  const streakCount = getStreak().length;
+  document.getElementById('dash-workouts').textContent = streakCount;
+  // Last weight
+  const log = getWeightLog();
+  document.getElementById('dash-weight').textContent = log.length ? log[0].weight : '—';
+  // Protein
+  const m = getMacros();
+  document.getElementById('dash-protein').textContent = (m.protein||0) + 'g';
+}
+
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+//  INIT
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+function init() {
+  renderStreak();
+  renderWorkouts();
+  renderMacros();
+  renderWeightLog();
+  updateDashStats();
+}
+
+document.addEventListener('DOMContentLoaded', init);
+</script>
+</body>
+</html>
